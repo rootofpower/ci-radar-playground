@@ -1,0 +1,26 @@
+name: Config check
+
+# Scenario "config": a deploy preflight that needs a secret this repository does not
+# have. It fails every time, including re-runs, until the secret is configured.
+on:
+  schedule:
+    - cron: "43 5 * * *" # daily
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  preflight:
+    name: Deploy preflight
+    runs-on: ubuntu-24.04
+    permissions: {}
+    steps:
+      - name: Check required secrets
+        env:
+          DEPLOY_TOKEN: ${{ secrets.PLAYGROUND_DEPLOY_TOKEN }}
+        run: |
+          if [ -z "${DEPLOY_TOKEN}" ]; then
+            echo "::error title=Missing secret::Required secret PLAYGROUND_DEPLOY_TOKEN is not set for this repository."
+            exit 1
+          fi
+          echo "All required secrets are present."
