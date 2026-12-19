@@ -1,0 +1,28 @@
+{
+  "name": "ci-radar-playground-js",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tiny module with deliberately flaky Jest tests for ci-radar.",
+  "license": "Apache-2.0",
+  "scripts": {
+    "test": "jest --ci"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "reporters": [
+      "default",
+      [
+        "jest-junit",
+        {
+          "outputDirectory": "reports",
+          "outputName": "junit.xml",
+          "addFileAttribute": "true"
+        }
+      ]
+    ]
+  },
+  "devDependencies": {
+    "jest": "^30.5.2",
+    "jest-junit": "^17.0.0"
+  }
+}
