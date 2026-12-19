@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+.venv/
+.pytest_cache/
+
+# Java
+java/target/
+
+# JS
+js/node_modules/
+
+# Test reports (uploaded as CI artifacts, never committed)
+**/reports/
+
+# Editors
+.idea/
+.vscode/
