@@ -13,8 +13,8 @@ repository produces it: every hour its workflows fail in different, controlled w
 |---|---|---|---|
 | `flaky` | `python/` (pytest), `js/` (Jest), `java/` (Maven Surefire) | Three tests per stack fail at random, with different rates per test | 10%, 5%, 2% |
 | `flaky` (in-job) | `java/` | Surefire re-runs a failed test once in the same job, producing `<flakyFailure>` / `<flakyError>` or `<rerunFailure>` / `<rerunError>` in the report | — |
-| `system` (OOM) | job *Integration (memory-heavy)* | A container limited to 64 MiB reads `/dev/zero` until the kernel OOM killer stops it: **exit 137** | 5% |
-| `system` (timeout) | job *Integration (slow external service)* | Waits for a service that never comes up and hits `timeout-minutes: 1` | 5% |
+| `system` (OOM) | job *Integration (memory-heavy)* | A container limited to 64 MiB reads `/dev/zero` until the kernel OOM killer stops it: **exit 137** | 15% |
+| `system` (timeout) | job *Integration (slow external service)* | Waits for a service that never comes up and hits `timeout-minutes: 1` | 15% |
 | `config` | workflow *Config check* (daily) | A deploy preflight requires a secret, `PLAYGROUND_DEPLOY_TOKEN`, that this repository does not have | 100% |
 | `regression` | occasional pull requests | A PR introduces a real bug; its tests fail on every attempt | by hand |
 | deployments (DORA) | — | Added with ci-radar Milestone 5 | — |

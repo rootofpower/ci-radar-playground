@@ -109,7 +109,7 @@ jobs:
           retention-days: 30
 
   memory-heavy:
-    # Scenario "system / OOM": about 5% of attempts load a fixture that does not fit
+    # Scenario "system / OOM": about 15% of attempts load a fixture that does not fit
     # into the container's memory limit; the kernel OOM killer ends it with exit 137.
     name: Integration (memory-heavy)
     runs-on: ubuntu-24.04
@@ -117,7 +117,7 @@ jobs:
     steps:
       - name: Load fixture into memory
         run: |
-          if (( RANDOM % 100 < 5 )); then
+          if (( RANDOM % 100 < 15 )); then
             echo "Loading a 2 GiB fixture into a container limited to 64 MiB..."
             docker run --rm --memory=64m --memory-swap=64m \
               alpine:3@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e \
@@ -126,7 +126,7 @@ jobs:
           echo "Fixture loaded."
 
   slow-service:
-    # Scenario "system / timeout": about 5% of attempts wait for a service that never
+    # Scenario "system / timeout": about 15% of attempts wait for a service that never
     # becomes ready, and the job hits timeout-minutes.
     name: Integration (slow external service)
     runs-on: ubuntu-24.04
@@ -135,7 +135,7 @@ jobs:
     steps:
       - name: Wait for service
         run: |
-          if (( RANDOM % 100 < 5 )); then
+          if (( RANDOM % 100 < 15 )); then
             echo "Waiting for http://inventory-service:8080/ready ..."
             sleep 300
           fi
